@@ -1,16 +1,27 @@
-import { env } from "@/configs/env.config";
 import type { NextConfig } from "next";
+import { env } from "@/configs/env.config";
 
 const nextConfig: NextConfig = {
-  redirects: async () => {
-    return [
+  images: {
+    remotePatterns: [
       {
-        source: "/",
-        destination: env.NEXT_PUBLIC_BASEPATH || "/home",
-        permanent: true,
+        protocol: "https",
+        hostname: "**",
       },
-    ];
+      {
+        protocol: "http",
+        hostname: "**",
+      },
+    ],
   },
+
+  redirects: async () => [
+    {
+      source: "/",
+      destination: env.NEXT_PUBLIC_BASEPATH || "/home",
+      permanent: true,
+    },
+  ],
 };
 
 export default nextConfig;

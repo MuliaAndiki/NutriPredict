@@ -64,6 +64,7 @@ export default function ContainerHome() {
           isPending={predict.isPending}
           onGenerate={() => handlePredict()}
           lmRespone={curentDataModel!}
+          namespace={namespace}
         />
       </main>
     </NavLayout>

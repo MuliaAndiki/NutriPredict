@@ -6,17 +6,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { navigationMenuConfig } from "@/configs/app.config";
 import { useAppNameSpase } from "@/hooks/useNamespace";
-import { clearModels } from "@/stores/modelSlice/modelSlice";
 import { cn } from "@/utils/classname";
+import ThemeToggle from "./theme-toggle";
 
 export default function AppHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,40 +37,25 @@ export default function AppHeader() {
       <div className="flex items-center justify-between max-w-7xl mx-auto">
         <div className="flex items-center gap-4">
           {/* Company Logo */}
-          <Link href="/">
-            <Image src="/images/logo.png" alt="Logo" width={40} height={40} />
+          <Link href="/" className="flex gap-1 items-center">
+            <Image
+              src="/images/creaton.png"
+              alt="Logo"
+              width={50}
+              height={50}
+            />
+            <h1 className="text-lg font-extrabold">Creaton</h1>
           </Link>
         </div>
-        <NavigationMenu>
-          <NavigationMenuList>
-            {navigationMenuConfig?.items?.map((item) => (
-              <NavigationMenuItem key={item.title}>
-                <NavigationMenuLink
-                  href={item.href}
-                  className={navigationMenuTriggerStyle()}
-                >
-                  {item.title}
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
 
         <div className="flex items-center gap-4">
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
           {/* <LanguageDropdown />
           <NotificationDropdown /> */}
           {/* <UserDropdown /> */}
-          <Button className=" flex gap-1">
+          <Button variant={"glassmor"} className=" flex gap-1">
             <Code />
             Developer
-          </Button>
-          <Button
-            onClick={() => {
-              namespace.dispatch(clearModels());
-            }}
-          >
-            reset
           </Button>
         </div>
       </div>

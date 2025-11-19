@@ -19,7 +19,7 @@ const PopUp: React.FC<PopUpProps> = ({
     >
       <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
       <div
-        className="bg-white/10 backdrop-blur-md border border-white/30 shadow-md p-6 rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto"
+        className="bg-white/20 backdrop-blur-md border border-white/30 shadow-md p-6 rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {children}
