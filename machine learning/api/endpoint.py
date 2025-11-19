@@ -41,12 +41,15 @@ def predict():
         reasoning = generate_reasoning(input_df.iloc[0].to_dict(), pred, prob_dict, similar_food)
 
         return jsonify({
-            "input": data,
-            "prediction": pred,
-            "probabilities": prob_dict,
-            "most_similar_food": similar_food,
-            "top_3_similar_foods": top_3_similar,
-            "reasoning": reasoning
+            "data":{
+                "input": data,
+                "prediction": pred,
+                "probabilities": prob_dict,
+                "most_similar_food": similar_food,
+                "top_3_similar_foods": top_3_similar,
+                "reasoning": reasoning
+            }
+           
         })
 
     except Exception as e:

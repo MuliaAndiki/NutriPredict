@@ -8,3 +8,10 @@ export interface FormRegisterType {
   password: string;
   fullName: string;
 }
+
+export interface FormGenerate {
+  calories: number | undefined;
+  proteins: number | undefined;
+  fat: number | undefined;
+  carbohydrate: number | undefined;
+}
