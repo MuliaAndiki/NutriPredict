@@ -1,18 +1,18 @@
 import { X } from "lucide-react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useMemo } from "react";
+import ReactMarkdown from "react-markdown";
 
 import PopUp from "@/core/components/pop-up";
+import { clearModels } from "@/stores/modelSlice/modelSlice";
 import { LmRespone, popUpInterface } from "@/types/components";
 import { FormGenerate } from "@/types/form";
 
+import FallbackImage from "../fallback/image.fallback";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Separator } from "../ui/separator";
-import Image from "next/image";
-import { clearModels } from "@/stores/modelSlice/modelSlice";
-import ReactMarkdown from "react-markdown";
-import FallbackImage from "../fallback/image.fallback";
 
 const Layer = dynamic(() => import("@/components/layer/FloatingLines"), {
   ssr: false,
