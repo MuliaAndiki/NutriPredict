@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import Link from "next/link";
 import { useMemo } from "react";
 import ReactMarkdown from "react-markdown";
 
@@ -71,13 +71,13 @@ const HomeHeroSection: React.FC<HomeProps> = ({
         <div className="absolute w-full h-full z-[-1]">{memoLayer}</div>
         {!lmRespone ? (
           <div className="">
-            <h1 className="text-9xl font-extrabold bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h1 className="text-6xl lg:text-9xl font-extrabold bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
               NutriPredict
             </h1>
-            <p className="bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent font-light text-4xl text-center ">
+            <p className="bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent font-light lg:text-4xl text-center ">
               Cari Kebutuhan Gizi Kamu Disini
             </p>
-            <div className="w-full border max-w-9xl">
+            <div className="w-full  max-w-9xl">
               <Button
                 variant={"glassmor"}
                 className="w-full bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent  font-extrabold"
@@ -103,6 +103,7 @@ const HomeHeroSection: React.FC<HomeProps> = ({
 
                 <div className="mb-2">
                   <h3 className="text-xl font-bold ">Penjelasan Model:</h3>
+
                   <p className=" mt-2 leading-relaxed">
                     <ReactMarkdown>{lmRespone.reasoning}</ReactMarkdown>
                   </p>
@@ -167,30 +168,29 @@ const HomeHeroSection: React.FC<HomeProps> = ({
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 ">
                   {lmRespone.top_3_similar_foods.map((item: any) => (
-                    <div
-                      key={item.id}
-                      className="bg-white/20 backdrop-blur-md p-4 rounded-xl shadow-md "
-                    >
-                      <FallbackImage
-                        src={item.image}
-                        className=" object-cover rounded-md aspect-square"
-                        alt={item.name}
-                        width={100}
-                        height={100}
-                      />
-                      <h4 className="mt-3 text-lg font-bold text-slate-900">
-                        {item.name}
-                      </h4>
-                      <p className="text-sm text-slate-900">
-                        Similarity:
-                        <span className="font-bold text-lg text-green-600">
-                          {(item.similarity_score * 100).toFixed(1)}%
-                        </span>
-                      </p>
-                      <p className="text-sm text-slate-900">
-                        {item.calories} kcal • Protein {item.proteins} g
-                      </p>
-                    </div>
+                    <Link key={item.id} href={`/home/top-food/${item.id}`}>
+                      <div className="bg-white/20 backdrop-blur-md p-4 rounded-xl shadow-md ">
+                        <FallbackImage
+                          src={item.image}
+                          className=" object-cover rounded-md aspect-square"
+                          alt={item.name}
+                          width={100}
+                          height={100}
+                        />
+                        <h4 className="mt-3 text-lg font-bold text-slate-900">
+                          {item.name}
+                        </h4>
+                        <p className="text-sm text-slate-900">
+                          Similarity:
+                          <span className="font-bold text-lg text-green-600">
+                            {(item.similarity_score * 100).toFixed(1)}%
+                          </span>
+                        </p>
+                        <p className="text-sm text-slate-900">
+                          {item.calories} kcal • Protein {item.proteins} g
+                        </p>
+                      </div>
+                    </Link>
                   ))}
                 </div>
 

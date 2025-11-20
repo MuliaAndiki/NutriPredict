@@ -8,8 +8,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAppNameSpase } from "@/hooks/useNamespace";
 import { cn } from "@/utils/classname";
-
-import ThemeToggle from "./theme-toggle";
+// import ThemeToggle from "./theme-toggle";
 
 export default function AppHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -50,7 +49,7 @@ export default function AppHeader() {
         </div>
 
         <div className="flex items-center gap-4">
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
           {/* <LanguageDropdown />
           <NotificationDropdown /> */}
           {/* <UserDropdown /> */}

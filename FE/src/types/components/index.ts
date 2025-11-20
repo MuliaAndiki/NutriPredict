@@ -38,3 +38,13 @@ export interface LmRespone {
     },
   ];
 }
+
+export interface PredictRespon {
+  calories: number;
+  carbohydrate: number;
+  fat: number;
+  id: number;
+  image: string;
+  name: string;
+  proteins: number;
+}
