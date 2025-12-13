@@ -1,1 +1,19 @@
+venv/
 .venv/
+__pycache__/
+*.pyc
+*.pyd
+
+# 2. Folder Dataset dan File Model
+
+# Mengabaikan folder spesifik Anda (termasuk nutrition.csv)
+machine learning/archive/
+
+# Aturan umum untuk model dan output
+*.pkl
+*.h5
+*.joblib
+models/
+
+# 3. Output Notebook Jupyter
+*.ipynb_checkpoints/
