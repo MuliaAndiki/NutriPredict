@@ -65,17 +65,15 @@ def home():
 @app.route("/food/<int:food_id>", methods=["GET"])
 def get_food_by_id(food_id):
     try:
-        # cari data berdasarkan id
         row = df[df["id"] == food_id]
 
         if row.empty:
             return jsonify({"error": "Food ID not found"}), 404
 
-        # convert ke dict
         food_data = row.iloc[0].to_dict()
 
         return jsonify({
-            "food": food_data
+            "data": food_data
         })
 
     except Exception as e:
